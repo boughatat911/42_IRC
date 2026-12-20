@@ -185,6 +185,8 @@ void Server::processCommand(int index, std::string &message)
 			this->handel_Invite(command, argument, index);
 		else if (command == "PRIVMSG")
 			this->handle_privmsg(index, argument);
+		else if (command == "PART")
+			this->handle_part(index, argument);
 		else if (command == "KICK")
 			this->handle_kick(index, argument);
 		else if (command == "MODE")

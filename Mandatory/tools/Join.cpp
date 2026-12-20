@@ -136,3 +136,49 @@ void Server::handel_Join(std::string &command, std::string &argument, int index)
         }
     }
 }
+
+void Server::handle_part(int index, const std::string &argument)
+{
+    Client *client = this->clients[index];
+    std::string targets = argument;
+    std::string reason;
+
+    size_t space_pos = targets.find(' ');
+    if (space_pos != std::string::npos)
+    {
+        reason = targets.substr(space_pos + 1);
+        targets = targets.substr(0, space_pos);
+        if (!reason.empty() && reason[0] == ':')
+            reason.erase(0, 1);
+    }
+    if (targets.empty())
+    {
+        sendError(client->get_fd(), ":server 461 " + client->getNickname() + " PART :Not enough parameters\r\n");
+        return;
+    }
+
+    std::vector<std::string> names = split_chanel(targets, ',');
+    for (size_t i = 0; i < names.size(); i++)
+    {
+        Channel *channel = this->get_channel(names[i]);
+        if (!channel)
+        {
+            sendError(client->get_fd(), ":server 403 " + client->getNickname() + " " + names[i] + " :No such channel\r\n");
+            continue;
+        }
+        if (!channel->hasUser(client))
+        {
+            sendError(client->get_fd(), ":server 442 " + client->getNickname() + " " + names[i] + " :You're not on that channel\r\n");
+            continue;
+        }
+
+        std::string message = ":" + client->get_prefix() + " PART " + names[i];
+        if (!reason.empty())
+            message += " :" + reason;
+        channel->broadcast(message + "\r\n", NULL);
+
+        channel->removeUser(client);
+        if (channel->is_empty())
+            this->delete_channel(channel);
+    }
+}

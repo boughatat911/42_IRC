@@ -34,6 +34,7 @@ class Channel
 		~Channel();
 		// add for join comend
 		void addUser(Client *client);
+		void removeUser(Client *client);
 		bool hasUser(Client *Client) const;
 		std::string getuserList();
 

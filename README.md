@@ -9,7 +9,7 @@ An IRC server written in C++98. One `poll()` loop serves several clients over no
 ## Features
 
 - Password authentication and registration with `PASS`, `NICK` and `USER`
-- Channels with operators: `JOIN`, `TOPIC`, `INVITE`, `KICK`, `MODE`
+- Channels with operators: `JOIN`, `PART`, `TOPIC`, `INVITE`, `KICK`, `MODE`
 - Private and channel messages with `PRIVMSG`, and `QUIT`
 - Channel modes: `i` (invite only), `t` (topic restricted), `k` (key), `o` (operator), `l` (user limit)
 - Clean shutdown on `SIGINT`, `SIGTERM` and `SIGQUIT`

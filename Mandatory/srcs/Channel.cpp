@@ -27,6 +27,12 @@ void Channel::addUser(Client *client)
     client->addChannel(this);
 }
 
+void Channel::removeUser(Client *client)
+{
+    _users.erase(client);
+    remove_member(client);
+}
+
 bool Channel::hasUser(Client *Client) const
 {
     return (_users.find(Client) != _users.end());
