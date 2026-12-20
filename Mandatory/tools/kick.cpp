@@ -141,8 +141,7 @@ void Server::handle_kick(int kicker_index, const std::string &argument)
                                        parsed.target_nick, parsed.reason);
     channel->broadcast(kick_msg, NULL);
 
-    channel->remove_member(target);
-    channel->remove_operator(target);
+    channel->removeUser(target);
 
     if (channel->is_empty())
         this->delete_channel(channel);
