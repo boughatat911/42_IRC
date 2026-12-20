@@ -71,6 +71,7 @@ class Server {
 	void handle_kick(int kicker_index, const std::string &argument);
 	void handle_mode(int setter_index, const std::string &argument);
 	void handle_quit(int index);
+	void disconnect(int index);
 	void handle_part(int index, const std::string &argument);
 
 	// Otmane part join topic invet

@@ -263,3 +263,20 @@ void Channel::removeInvite(Client* user)
         return;
     _invet.erase(user);
 }
+
+void Server::disconnect(int index)
+{
+    Client *client = this->clients[index];
+
+    std::map<std::string, Channel *>::iterator it = _channels.begin();
+    while (it != _channels.end())
+    {
+        Channel *channel = it->second;
+        ++it;
+        channel->removeInvite(client);
+        channel->removeUser(client);
+        if (channel->is_empty())
+            this->delete_channel(channel);
+    }
+    removeClient(this->_fds, this->clients, index);
+}

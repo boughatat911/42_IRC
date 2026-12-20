@@ -127,14 +127,14 @@ void Server::handle_ClientData(int index)
 		int bytes = recv(this->_fds[index].fd, this->buffer, 511, 0);
 		if (bytes == 0)
 		{
-			removeClient(this->_fds, clients, index);
+			this->disconnect(index);
 			return;
 		}
 
 		if (bytes == -1)
 		{
 			std::cerr << "Error reading data from client: " << strerror(errno) << std::endl;
-			removeClient(this->_fds, clients, index);
+			this->disconnect(index);
 			return;
 		}
 		this->buffer[bytes] = '\0';
@@ -145,7 +145,7 @@ void Server::handle_ClientData(int index)
 		{
 			std::string error_msg = "ERROR :Message too long (max 512 bytes)\r\n";
 			send(this->_fds[index].fd, error_msg.c_str(), error_msg.length(), 0);
-			removeClient(this->_fds, clients, index);
+			this->disconnect(index);
 			return;
 		}
 		size_t pos;
@@ -186,7 +186,7 @@ void Server::start()
 						handle_ClientData(i);
 					else if (this->_fds[i].revents & (POLLHUP | POLLERR | POLLNVAL))
 					{
-						removeClient(this->_fds, clients, i);
+						this->disconnect(i);
 						i--;
 					}
 				}

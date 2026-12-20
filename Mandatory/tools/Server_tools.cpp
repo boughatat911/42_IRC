@@ -231,7 +231,7 @@ void Server::handle_quit(int index)
 			" :You have not registered\r\n");
 		return;
 	}
-	removeClient(this->_fds, clients, index);
+	this->disconnect(index);
 }
 
 void Server::Quit()
